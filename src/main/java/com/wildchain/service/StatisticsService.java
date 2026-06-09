@@ -329,7 +329,7 @@ public class StatisticsService {
             StatisticsDTO.ConfiscationMethodDetail detail = new StatisticsDTO.ConfiscationMethodDetail();
             detail.setItemCount(count);
             detail.setTotalEstimatedValue(value);
-            methodDetails.put(method.getDescription(), detail);
+            methodDetails.put(method != null ? method.getDescription() : "未指定", detail);
         }
         stats.setMethodDetails(methodDetails);
 
@@ -358,7 +358,7 @@ public class StatisticsService {
             if (value == null) value = BigDecimal.ZERO;
 
             StatisticsDTO.ConfiscationMethodStatusDetail detail = new StatisticsDTO.ConfiscationMethodStatusDetail();
-            detail.setMethod(method.getDescription());
+            detail.setMethod(method != null ? method.getDescription() : "未指定");
             detail.setStatus(status.getDescription());
             detail.setItemCount(count);
             detail.setTotalEstimatedValue(value);
