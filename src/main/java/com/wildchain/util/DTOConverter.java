@@ -316,6 +316,46 @@ public class DTOConverter {
         return node;
     }
 
+    public static ConfiscatedItemDTO toDTO(ConfiscatedItem entity) {
+        if (entity == null) return null;
+        ConfiscatedItemDTO dto = new ConfiscatedItemDTO();
+        dto.setId(entity.getId());
+        dto.setCaseId(entity.getCaseInfo() != null ? entity.getCaseInfo().getId() : null);
+        dto.setItemName(entity.getItemName());
+        dto.setCategory(entity.getCategory());
+        dto.setCategoryDescription(entity.getCategory().getDescription());
+        dto.setEstimatedValue(entity.getEstimatedValue());
+        dto.setQuantity(entity.getQuantity());
+        dto.setQuantityUnit(entity.getQuantityUnit());
+        dto.setSeizureDate(entity.getSeizureDate());
+        dto.setDisposalMethod(entity.getDisposalMethod());
+        dto.setDisposalMethodDescription(entity.getDisposalMethod() != null ? entity.getDisposalMethod().getDescription() : null);
+        dto.setDisposalStatus(entity.getDisposalStatus());
+        dto.setDisposalStatusDescription(entity.getDisposalStatus().getDescription());
+        dto.setDisposalDate(entity.getDisposalDate());
+        dto.setHandlingNote(entity.getHandlingNote());
+        dto.setRemark(entity.getRemark());
+        return dto;
+    }
+
+    public static ConfiscatedItem toEntity(ConfiscatedItemDTO dto) {
+        if (dto == null) return null;
+        ConfiscatedItem entity = new ConfiscatedItem();
+        entity.setId(dto.getId());
+        entity.setItemName(dto.getItemName());
+        entity.setCategory(dto.getCategory());
+        entity.setEstimatedValue(dto.getEstimatedValue());
+        entity.setQuantity(dto.getQuantity());
+        entity.setQuantityUnit(dto.getQuantityUnit());
+        entity.setSeizureDate(dto.getSeizureDate());
+        entity.setDisposalMethod(dto.getDisposalMethod());
+        entity.setDisposalStatus(dto.getDisposalStatus());
+        entity.setDisposalDate(dto.getDisposalDate());
+        entity.setHandlingNote(dto.getHandlingNote());
+        entity.setRemark(dto.getRemark());
+        return entity;
+    }
+
     public static int getNodeXPosition(NodeRole role) {
         return switch (role) {
             case HUNTING -> 100;

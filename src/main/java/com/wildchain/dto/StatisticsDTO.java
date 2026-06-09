@@ -16,6 +16,8 @@ public class StatisticsDTO {
 
     private CompensationStatistics compensationStatistics;
 
+    private ConfiscationStatistics confiscationStatistics;
+
     @Data
     public static class SpeciesStatistics {
         private List<SpeciesCount> speciesCounts;
@@ -79,5 +81,41 @@ public class StatisticsDTO {
         private Long caseCount;
         private BigDecimal totalRequired;
         private BigDecimal totalPaid;
+    }
+
+    @Data
+    public static class ConfiscationStatistics {
+        private Integer totalItems;
+        private BigDecimal totalEstimatedValue;
+        private Map<String, ConfiscationStatusDetail> statusDetails;
+        private Map<String, ConfiscationMethodDetail> methodDetails;
+        private Map<String, ConfiscationCategoryDetail> categoryDetails;
+        private List<ConfiscationMethodStatusDetail> methodStatusDetails;
+    }
+
+    @Data
+    public static class ConfiscationStatusDetail {
+        private Long itemCount;
+        private BigDecimal totalEstimatedValue;
+    }
+
+    @Data
+    public static class ConfiscationMethodDetail {
+        private Long itemCount;
+        private BigDecimal totalEstimatedValue;
+    }
+
+    @Data
+    public static class ConfiscationCategoryDetail {
+        private Long itemCount;
+        private BigDecimal totalEstimatedValue;
+    }
+
+    @Data
+    public static class ConfiscationMethodStatusDetail {
+        private String method;
+        private String status;
+        private Long itemCount;
+        private BigDecimal totalEstimatedValue;
     }
 }
