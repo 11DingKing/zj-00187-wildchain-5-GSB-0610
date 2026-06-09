@@ -298,6 +298,52 @@ public class DTOConverter {
         return entity;
     }
 
+    public static ConfiscatedItemDTO toDTO(com.wildchain.entity.ConfiscatedItem entity) {
+        if (entity == null) return null;
+        ConfiscatedItemDTO dto = new ConfiscatedItemDTO();
+        dto.setId(entity.getId());
+        dto.setCaseId(entity.getCaseInfo() != null ? entity.getCaseInfo().getId() : null);
+        dto.setItemName(entity.getItemName());
+        dto.setCategory(entity.getCategory());
+        dto.setCategoryDescription(entity.getCategory() != null ? entity.getCategory().getDescription() : null);
+        dto.setEstimatedValue(entity.getEstimatedValue());
+        dto.setQuantity(entity.getQuantity());
+        dto.setUnit(entity.getUnit());
+        dto.setSeizureDate(entity.getSeizureDate());
+        dto.setDisposalMethod(entity.getDisposalMethod());
+        dto.setDisposalMethodDescription(entity.getDisposalMethod() != null ? entity.getDisposalMethod().getDescription() : null);
+        dto.setDisposalStatus(entity.getDisposalStatus());
+        dto.setDisposalStatusDescription(entity.getDisposalStatus() != null ? entity.getDisposalStatus().getDescription() : null);
+        dto.setDisposalDate(entity.getDisposalDate());
+        dto.setHandler(entity.getHandler());
+        dto.setReceivingUnit(entity.getReceivingUnit());
+        dto.setVoucherNumber(entity.getVoucherNumber());
+        dto.setDisposalRemark(entity.getDisposalRemark());
+        dto.setRemark(entity.getRemark());
+        return dto;
+    }
+
+    public static com.wildchain.entity.ConfiscatedItem toEntity(ConfiscatedItemDTO dto) {
+        if (dto == null) return null;
+        com.wildchain.entity.ConfiscatedItem entity = new com.wildchain.entity.ConfiscatedItem();
+        entity.setId(dto.getId());
+        entity.setItemName(dto.getItemName());
+        entity.setCategory(dto.getCategory());
+        entity.setEstimatedValue(dto.getEstimatedValue());
+        entity.setQuantity(dto.getQuantity());
+        entity.setUnit(dto.getUnit());
+        entity.setSeizureDate(dto.getSeizureDate());
+        entity.setDisposalMethod(dto.getDisposalMethod());
+        entity.setDisposalStatus(dto.getDisposalStatus());
+        entity.setDisposalDate(dto.getDisposalDate());
+        entity.setHandler(dto.getHandler());
+        entity.setReceivingUnit(dto.getReceivingUnit());
+        entity.setVoucherNumber(dto.getVoucherNumber());
+        entity.setDisposalRemark(dto.getDisposalRemark());
+        entity.setRemark(dto.getRemark());
+        return entity;
+    }
+
     public static ChainVisualizationDTO.Node toVisualizationNode(ChainNode entity, int x, int y) {
         return toVisualizationNode(entity, x, y, false);
     }

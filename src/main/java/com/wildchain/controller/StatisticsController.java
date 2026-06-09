@@ -47,4 +47,10 @@ public class StatisticsController {
     public ResponseEntity<StatisticsDTO.CompensationStatistics> getCompensationStatistics() {
         return ResponseEntity.ok(statisticsService.getCompensationStatistics());
     }
+
+    @GetMapping("/confiscated-items")
+    @Operation(summary = "获取赃款赃物罚没处置统计数据")
+    public ResponseEntity<StatisticsDTO.ConfiscatedItemStatistics> getConfiscatedItemStatistics() {
+        return ResponseEntity.ok(statisticsService.getConfiscatedItemStatistics());
+    }
 }
