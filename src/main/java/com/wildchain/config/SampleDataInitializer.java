@@ -276,6 +276,75 @@ public class SampleDataInitializer implements CommandLineRunner {
         ec1.setRestorationProgress("已完成第一批1000只人工繁育鹌鹑放归，建立监测点3个");
         case1.setEcologicalCompensation(ec1);
 
+        ConfiscatedItem ci1 = new ConfiscatedItem();
+        ci1.setCaseInfo(case1);
+        ci1.setItemName("非法销售赃款");
+        ci1.setCategory(ConfiscatedItemCategory.STOLEN_MONEY);
+        ci1.setAssessedValue(new BigDecimal("253480"));
+        ci1.setQuantity(1);
+        ci1.setQuantityUnit("元");
+        ci1.setSeizureDate(LocalDate.of(2024, 3, 16));
+        ci1.setDisposalMethod(ConfiscatedDisposalMethod.HAND_OVER_TO_STATE);
+        ci1.setDisposalStatus(ConfiscatedDisposalStatus.COMPLETED);
+        ci1.setDisposalDate(LocalDate.of(2024, 4, 10));
+        ci1.setHandler("李明");
+        ci1.setDisposalRemark("已全额上缴国库，缴款凭证号：JK-AH-2024-0410-001");
+        case1.getConfiscatedItems().add(ci1);
+
+        ConfiscatedItem ci2 = new ConfiscatedItem();
+        ci2.setCaseInfo(case1);
+        ci2.setItemName("捕鸟网");
+        ci2.setCategory(ConfiscatedItemCategory.CRIME_TOOL);
+        ci2.setAssessedValue(new BigDecimal("3000"));
+        ci2.setQuantity(15);
+        ci2.setQuantityUnit("张");
+        ci2.setSeizureDate(LocalDate.of(2024, 3, 16));
+        ci2.setDisposalMethod(ConfiscatedDisposalMethod.LEGAL_DESTRUCTION);
+        ci2.setDisposalStatus(ConfiscatedDisposalStatus.PROCESSING);
+        ci2.setHandler("张伟");
+        ci2.setDisposalRemark("待集中销毁，已联系环保部门协调销毁地点");
+        case1.getConfiscatedItems().add(ci2);
+
+        ConfiscatedItem ci3 = new ConfiscatedItem();
+        ci3.setCaseInfo(case1);
+        ci3.setItemName("强光头灯");
+        ci3.setCategory(ConfiscatedItemCategory.CRIME_TOOL);
+        ci3.setAssessedValue(new BigDecimal("2400"));
+        ci3.setQuantity(8);
+        ci3.setQuantityUnit("个");
+        ci3.setSeizureDate(LocalDate.of(2024, 3, 16));
+        ci3.setDisposalStatus(ConfiscatedDisposalStatus.PENDING);
+        case1.getConfiscatedItems().add(ci3);
+
+        ConfiscatedItem ci4 = new ConfiscatedItem();
+        ci4.setCaseInfo(case1);
+        ci4.setItemName("非法运输车辆（厢式货车");
+        ci4.setCategory(ConfiscatedItemCategory.CRIME_TOOL);
+        ci4.setAssessedValue(new BigDecimal("85000"));
+        ci4.setQuantity(1);
+        ci4.setQuantityUnit("辆");
+        ci4.setSeizureDate(LocalDate.of(2024, 3, 17));
+        ci4.setDisposalMethod(ConfiscatedDisposalMethod.TRANSFER_AUCTION);
+        ci4.setDisposalStatus(ConfiscatedDisposalStatus.PROCESSING);
+        ci4.setHandler("李明");
+        ci4.setDisposalRemark("已移送拍卖程序进行中，评估已完成，等待拍卖公告发布");
+        case1.getConfiscatedItems().add(ci4);
+
+        ConfiscatedItem ci5 = new ConfiscatedItem();
+        ci5.setCaseInfo(case1);
+        ci5.setItemName("冷冻野生鹌鹑肉制品");
+        ci5.setCategory(ConfiscatedItemCategory.WILDLIFE_PRODUCT);
+        ci5.setAssessedValue(new BigDecimal("15000"));
+        ci5.setQuantity(300);
+        ci5.setQuantityUnit("只");
+        ci5.setSeizureDate(LocalDate.of(2024, 3, 16));
+        ci5.setDisposalMethod(ConfiscatedDisposalMethod.LEGAL_DESTRUCTION);
+        ci5.setDisposalStatus(ConfiscatedDisposalStatus.COMPLETED);
+        ci5.setDisposalDate(LocalDate.of(2024, 3, 25));
+        ci5.setHandler("张伟");
+        ci5.setDisposalRemark("已进行高温焚烧销毁，销毁过程全程录像，有见证");
+        case1.getConfiscatedItems().add(ci5);
+
         caseInfoRepository.save(case1);
     }
 
@@ -481,6 +550,61 @@ public class SampleDataInitializer implements CommandLineRunner {
         ec2.setSupervisionUnit("云南省生态环境厅、西双版纳州国家级自然保护区管理局");
         ec2.setRestorationProgress("生态修复方案正在制定中");
         case2.setEcologicalCompensation(ec2);
+
+        ConfiscatedItem c2i1 = new ConfiscatedItem();
+        c2i1.setCaseInfo(case2);
+        c2i1.setItemName("非法交易赃款");
+        c2i1.setCategory(ConfiscatedItemCategory.STOLEN_MONEY);
+        c2i1.setAssessedValue(new BigDecimal("180000"));
+        c2i1.setQuantity(1);
+        c2i1.setQuantityUnit("元");
+        c2i1.setSeizureDate(LocalDate.of(2023, 12, 21));
+        c2i1.setDisposalMethod(ConfiscatedDisposalMethod.HAND_OVER_TO_STATE);
+        c2i1.setDisposalStatus(ConfiscatedDisposalStatus.COMPLETED);
+        c2i1.setDisposalDate(LocalDate.of(2024, 1, 15));
+        c2i1.setHandler("王警官");
+        c2i1.setDisposalRemark("已上缴国库，含冻结的银行账户资金");
+        case2.getConfiscatedItems().add(c2i1);
+
+        ConfiscatedItem c2i2 = new ConfiscatedItem();
+        c2i2.setCaseInfo(case2);
+        c2i2.setItemName("缅甸蟒皮制品");
+        c2i2.setCategory(ConfiscatedItemCategory.WILDLIFE_PRODUCT);
+        c2i2.setAssessedValue(new BigDecimal("45000"));
+        c2i2.setQuantity(4);
+        c2i2.setQuantityUnit("张");
+        c2i2.setSeizureDate(LocalDate.of(2023, 12, 22));
+        c2i2.setDisposalMethod(ConfiscatedDisposalMethod.TRANSFER_TO_DEPARTMENT);
+        c2i2.setDisposalStatus(ConfiscatedDisposalStatus.COMPLETED);
+        c2i2.setDisposalDate(LocalDate.of(2024, 2, 20));
+        c2i2.setHandler("李警官");
+        c2i2.setDisposalRemark("已移交云南省野生动物保护站，用于科普教育展示");
+        case2.getConfiscatedItems().add(c2i2);
+
+        ConfiscatedItem c2i3 = new ConfiscatedItem();
+        c2i3.setCaseInfo(case2);
+        c2i3.setItemName("饲养箱及温控设备");
+        c2i3.setCategory(ConfiscatedItemCategory.CRIME_TOOL);
+        c2i3.setAssessedValue(new BigDecimal("12000"));
+        c2i3.setQuantity(20);
+        c2i3.setQuantityUnit("套");
+        c2i3.setSeizureDate(LocalDate.of(2023, 12, 21));
+        c2i3.setDisposalStatus(ConfiscatedDisposalStatus.PENDING);
+        case2.getConfiscatedItems().add(c2i3);
+
+        ConfiscatedItem c2i4 = new ConfiscatedItem();
+        c2i4.setCaseInfo(case2);
+        c2i4.setItemName("快递打包设备");
+        c2i4.setCategory(ConfiscatedItemCategory.CRIME_TOOL);
+        c2i4.setAssessedValue(new BigDecimal("8000"));
+        c2i4.setQuantity(3);
+        c2i4.setQuantityUnit("台");
+        c2i4.setSeizureDate(LocalDate.of(2023, 12, 22));
+        c2i4.setDisposalMethod(ConfiscatedDisposalMethod.TRANSFER_AUCTION);
+        c2i4.setDisposalStatus(ConfiscatedDisposalStatus.PROCESSING);
+        c2i4.setHandler("王警官");
+        c2i4.setDisposalRemark("评估中，准备移送拍卖");
+        case2.getConfiscatedItems().add(c2i4);
 
         caseInfoRepository.save(case2);
     }
@@ -699,6 +823,85 @@ public class SampleDataInitializer implements CommandLineRunner {
         ec3.setRestorationProgress("案件侦查中，生态损害鉴定评估正在进行");
         case3.setEcologicalCompensation(ec3);
 
+        ConfiscatedItem c3i1 = new ConfiscatedItem();
+        c3i1.setCaseInfo(case3);
+        c3i1.setItemName("非法销售赃款（虚拟货币等值");
+        c3i1.setCategory(ConfiscatedItemCategory.STOLEN_MONEY);
+        c3i1.setAssessedValue(new BigDecimal("3800000"));
+        c3i1.setQuantity(1);
+        c3i1.setQuantityUnit("元");
+        c3i1.setSeizureDate(LocalDate.of(2024, 2, 29));
+        c3i1.setDisposalMethod(ConfiscatedDisposalMethod.HAND_OVER_TO_STATE);
+        c3i1.setDisposalStatus(ConfiscatedDisposalStatus.PROCESSING);
+        c3i1.setHandler("赵警官");
+        c3i1.setDisposalRemark("虚拟货币正在变现中，已冻结的银行账户资金已上缴，虚拟货币待处置");
+        case3.getConfiscatedItems().add(c3i1);
+
+        ConfiscatedItem c3i2 = new ConfiscatedItem();
+        c3i2.setCaseInfo(case3);
+        c3i2.setItemName("穿山甲鳞片");
+        c3i2.setCategory(ConfiscatedItemCategory.WILDLIFE_PRODUCT);
+        c3i2.setAssessedValue(new BigDecimal("320000"));
+        c3i2.setQuantity(1200);
+        c3i2.setQuantityUnit("克");
+        c3i2.setSeizureDate(LocalDate.of(2024, 3, 1));
+        c3i2.setDisposalMethod(ConfiscatedDisposalMethod.TRANSFER_TO_DEPARTMENT);
+        c3i2.setDisposalStatus(ConfiscatedDisposalStatus.PENDING);
+        c3i2.setDisposalRemark("待移交药用价值评估后移交相关部门");
+        case3.getConfiscatedItems().add(c3i2);
+
+        ConfiscatedItem c3i3 = new ConfiscatedItem();
+        c3i3.setCaseInfo(case3);
+        c3i3.setItemName("兽夹、捕笼等猎捕工具");
+        c3i3.setCategory(ConfiscatedItemCategory.CRIME_TOOL);
+        c3i3.setAssessedValue(new BigDecimal("15000"));
+        c3i3.setQuantity(50);
+        c3i3.setQuantityUnit("件");
+        c3i3.setSeizureDate(LocalDate.of(2024, 2, 29));
+        c3i3.setDisposalStatus(ConfiscatedDisposalStatus.PENDING);
+        case3.getConfiscatedItems().add(c3i3);
+
+        ConfiscatedItem c3i4 = new ConfiscatedItem();
+        c3i4.setCaseInfo(case3);
+        c3i4.setItemName("改装冷藏运输车");
+        c3i4.setCategory(ConfiscatedItemCategory.CRIME_TOOL);
+        c3i4.setAssessedValue(new BigDecimal("120000"));
+        c3i4.setQuantity(1);
+        c3i4.setQuantityUnit("辆");
+        c3i4.setSeizureDate(LocalDate.of(2024, 2, 29));
+        c3i4.setDisposalMethod(ConfiscatedDisposalMethod.TRANSFER_AUCTION);
+        c3i4.setDisposalStatus(ConfiscatedDisposalStatus.PENDING);
+        case3.getConfiscatedItems().add(c3i4);
+
+        ConfiscatedItem c3i5 = new ConfiscatedItem();
+        c3i5.setCaseInfo(case3);
+        c3i5.setItemName("服务器及网络设备");
+        c3i5.setCategory(ConfiscatedItemCategory.CRIME_TOOL);
+        c3i5.setAssessedValue(new BigDecimal("35000"));
+        c3i5.setQuantity(8);
+        c3i5.setQuantityUnit("台");
+        c3i5.setSeizureDate(LocalDate.of(2024, 2, 29));
+        c3i5.setDisposalMethod(ConfiscatedDisposalMethod.LEGAL_DESTRUCTION);
+        c3i5.setDisposalStatus(ConfiscatedDisposalStatus.PROCESSING);
+        c3i5.setHandler("孙警官");
+        c3i5.setDisposalRemark("含有犯罪证据固定后销毁，含犯罪数据销毁");
+        case3.getConfiscatedItems().add(c3i5);
+
+        ConfiscatedItem c3i6 = new ConfiscatedItem();
+        c3i6.setCaseInfo(case3);
+        c3i6.setItemName("小灵猫毛皮");
+        c3i6.setCategory(ConfiscatedItemCategory.WILDLIFE_PRODUCT);
+        c3i6.setAssessedValue(new BigDecimal("24000"));
+        c3i6.setQuantity(12);
+        c3i6.setQuantityUnit("张");
+        c3i6.setSeizureDate(LocalDate.of(2024, 3, 1));
+        c3i6.setDisposalMethod(ConfiscatedDisposalMethod.LEGAL_DESTRUCTION);
+        c3i6.setDisposalStatus(ConfiscatedDisposalStatus.COMPLETED);
+        c3i6.setDisposalDate(LocalDate.of(2024, 3, 10));
+        c3i6.setHandler("赵警官");
+        c3i6.setDisposalRemark("已无害化处理完毕，销毁");
+        case3.getConfiscatedItems().add(c3i6);
+
         caseInfoRepository.save(case3);
     }
 
@@ -846,6 +1049,42 @@ public class SampleDataInitializer implements CommandLineRunner {
         ec4.setSupervisionUnit("四川省生态环境厅、四川省林业和草原局");
         ec4.setRestorationProgress("案件侦查中，生态损害鉴定评估待开展");
         case4.setEcologicalCompensation(ec4);
+
+        ConfiscatedItem c4i1 = new ConfiscatedItem();
+        c4i1.setCaseInfo(case4);
+        c4i1.setItemName("兽夹");
+        c4i1.setCategory(ConfiscatedItemCategory.CRIME_TOOL);
+        c4i1.setAssessedValue(new BigDecimal("800"));
+        c4i1.setQuantity(12);
+        c4i1.setQuantityUnit("个");
+        c4i1.setSeizureDate(LocalDate.of(2024, 4, 21));
+        c4i1.setDisposalStatus(ConfiscatedDisposalStatus.PENDING);
+        case4.getConfiscatedItems().add(c4i1);
+
+        ConfiscatedItem c4i2 = new ConfiscatedItem();
+        c4i2.setCaseInfo(case4);
+        c4i2.setItemName("鸟网");
+        c4i2.setCategory(ConfiscatedItemCategory.CRIME_TOOL);
+        c4i2.setAssessedValue(new BigDecimal("1500"));
+        c4i2.setQuantity(6);
+        c4i2.setQuantityUnit("张");
+        c4i2.setSeizureDate(LocalDate.of(2024, 4, 21));
+        c4i2.setDisposalStatus(ConfiscatedDisposalStatus.PENDING);
+        case4.getConfiscatedItems().add(c4i2);
+
+        ConfiscatedItem c4i3 = new ConfiscatedItem();
+        c4i3.setCaseInfo(case4);
+        c4i3.setItemName("小麂肉");
+        c4i3.setCategory(ConfiscatedItemCategory.WILDLIFE_PRODUCT);
+        c4i3.setAssessedValue(new BigDecimal("2400"));
+        c4i3.setQuantity(20);
+        c4i3.setQuantityUnit("公斤");
+        c4i3.setSeizureDate(LocalDate.of(2024, 4, 21));
+        c4i3.setDisposalMethod(ConfiscatedDisposalMethod.LEGAL_DESTRUCTION);
+        c4i3.setDisposalStatus(ConfiscatedDisposalStatus.PROCESSING);
+        c4i3.setHandler("周警官");
+        c4i3.setDisposalRemark("待集中销毁");
+        case4.getConfiscatedItems().add(c4i3);
 
         caseInfoRepository.save(case4);
     }
