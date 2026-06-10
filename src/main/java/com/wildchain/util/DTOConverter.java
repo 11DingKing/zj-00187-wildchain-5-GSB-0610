@@ -42,6 +42,11 @@ public class DTOConverter {
                     .collect(Collectors.toList()));
         }
         dto.setEcologicalCompensation(toDTO(entity.getEcologicalCompensation()));
+        if (entity.getConfiscatedItems() != null) {
+            dto.setConfiscatedItems(entity.getConfiscatedItems().stream()
+                    .map(DTOConverter::toDTO)
+                    .collect(Collectors.toList()));
+        }
         return dto;
     }
 
@@ -323,5 +328,45 @@ public class DTOConverter {
             case TRANSPORTATION -> 500;
             case ONLINE_SALES -> 700;
         };
+    }
+
+    public static ConfiscatedItemDTO toDTO(ConfiscatedItem entity) {
+        if (entity == null) return null;
+        ConfiscatedItemDTO dto = new ConfiscatedItemDTO();
+        dto.setId(entity.getId());
+        dto.setCaseId(entity.getCaseInfo() != null ? entity.getCaseInfo().getId() : null);
+        dto.setItemName(entity.getItemName());
+        dto.setCategory(entity.getCategory());
+        dto.setCategoryDescription(entity.getCategory() != null ? entity.getCategory().getDescription() : null);
+        dto.setEstimatedValue(entity.getEstimatedValue());
+        dto.setQuantity(entity.getQuantity());
+        dto.setUnit(entity.getUnit());
+        dto.setSeizureDate(entity.getSeizureDate());
+        dto.setDisposalMethod(entity.getDisposalMethod());
+        dto.setDisposalMethodDescription(entity.getDisposalMethod() != null ? entity.getDisposalMethod().getDescription() : null);
+        dto.setDisposalStatus(entity.getDisposalStatus());
+        dto.setDisposalStatusDescription(entity.getDisposalStatus() != null ? entity.getDisposalStatus().getDescription() : null);
+        dto.setDisposalDate(entity.getDisposalDate());
+        dto.setHandlingNotes(entity.getHandlingNotes());
+        dto.setRemark(entity.getRemark());
+        return dto;
+    }
+
+    public static ConfiscatedItem toEntity(ConfiscatedItemDTO dto) {
+        if (dto == null) return null;
+        ConfiscatedItem entity = new ConfiscatedItem();
+        entity.setId(dto.getId());
+        entity.setItemName(dto.getItemName());
+        entity.setCategory(dto.getCategory());
+        entity.setEstimatedValue(dto.getEstimatedValue());
+        entity.setQuantity(dto.getQuantity());
+        entity.setUnit(dto.getUnit());
+        entity.setSeizureDate(dto.getSeizureDate());
+        entity.setDisposalMethod(dto.getDisposalMethod());
+        entity.setDisposalStatus(dto.getDisposalStatus());
+        entity.setDisposalDate(dto.getDisposalDate());
+        entity.setHandlingNotes(dto.getHandlingNotes());
+        entity.setRemark(dto.getRemark());
+        return entity;
     }
 }
