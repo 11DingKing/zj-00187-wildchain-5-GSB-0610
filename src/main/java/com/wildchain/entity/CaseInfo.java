@@ -50,6 +50,9 @@ public class CaseInfo {
     @OneToOne(mappedBy = "caseInfo", cascade = CascadeType.ALL)
     private EcologicalCompensation ecologicalCompensation;
 
+    @OneToMany(mappedBy = "caseInfo", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ConfiscatedItem> confiscatedItems = new ArrayList<>();
+
     @Column(nullable = false)
     private LocalDate createdAt;
 
