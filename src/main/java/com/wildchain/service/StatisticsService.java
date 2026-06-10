@@ -34,12 +34,16 @@ public class StatisticsService {
     @Autowired
     private EcologicalCompensationRepository compensationRepository;
 
+    @Autowired
+    private ConfiscatedItemRepository confiscatedItemRepository;
+
     public StatisticsDTO getOverallStatistics() {
         StatisticsDTO dto = new StatisticsDTO();
         dto.setSpeciesStatistics(getSpeciesStatistics());
         dto.setChainNodeStatistics(getChainNodeStatistics());
         dto.setOnlinePlatformStatistics(getOnlinePlatformStatistics());
         dto.setCompensationStatistics(getCompensationStatistics());
+        dto.setConfiscatedItemStatistics(getConfiscatedItemStatistics());
         return dto;
     }
 
@@ -283,6 +287,110 @@ public class StatisticsService {
         stats.setTotalPaidAmount(totalPaid);
         stats.setTotalRemainingAmount(totalRequired.subtract(totalPaid));
         stats.setTotalCompensationCases((int) compensationRepository.count());
+
+        return stats;
+    }
+
+    public StatisticsDTO.ConfiscatedItemStatistics getConfiscatedItemStatistics() {
+        StatisticsDTO.ConfiscatedItemStatistics stats = new StatisticsDTO.ConfiscatedItemStatistics();
+
+        List<Object[]> totalStats = confiscatedItemRepository.getTotalStats();
+        if (totalStats != null && !totalStats.isEmpty()) {
+            Object[] row = totalStats.get(0);
+            Long totalCount = (Long) row[0];
+            BigDecimal totalValue = (BigDecimal) row[1];
+            if (totalValue == null) totalValue = BigDecimal.ZERO;
+            stats.setTotalItems(totalCount.intValue());
+            stats.setTotalAssessedValue(totalValue);
+        } else {
+            stats.setTotalItems(0);
+            stats.setTotalAssessedValue(BigDecimal.ZERO);
+        }
+
+        Map<String, StatisticsDTO.ConfiscatedCategoryStats> categoryStats = new HashMap<>();
+        List<Object[]> categoryStatsRaw = confiscatedItemRepository.countByCategory();
+        for (Object[] row : categoryStatsRaw) {
+            com.wildchain.enums.ConfiscatedItemCategory category = (com.wildchain.enums.ConfiscatedItemCategory) row[0];
+            Long count = (Long) row[1];
+            BigDecimal value = (BigDecimal) row[2];
+            if (value == null) value = BigDecimal.ZERO;
+
+            StatisticsDTO.ConfiscatedCategoryStats cs = new StatisticsDTO.ConfiscatedCategoryStats();
+            cs.setItemCount(count);
+            cs.setTotalValue(value);
+            categoryStats.put(category.getDescription(), cs);
+        }
+        stats.setCategoryStats(categoryStats);
+
+        Map<String, StatisticsDTO.ConfiscatedStatusStats> statusStats = new HashMap<>();
+        List<Object[]> statusStatsRaw = confiscatedItemRepository.countByDisposalStatus();
+        for (Object[] row : statusStatsRaw) {
+            com.wildchain.enums.ConfiscatedDisposalStatus status = (com.wildchain.enums.ConfiscatedDisposalStatus) row[0];
+            Long count = (Long) row[1];
+            BigDecimal value = (BigDecimal) row[2];
+            if (value == null) value = BigDecimal.ZERO;
+
+            StatisticsDTO.ConfiscatedStatusStats ss = new StatisticsDTO.ConfiscatedStatusStats();
+            ss.setItemCount(count);
+            ss.setTotalValue(value);
+            statusStats.put(status.getDescription(), ss);
+        }
+        stats.setStatusStats(statusStats);
+
+        Map<String, StatisticsDTO.ConfiscatedMethodStats> methodStats = new HashMap<>();
+        List<Object[]> methodStatsRaw = confiscatedItemRepository.countByDisposalMethod();
+        for (Object[] row : methodStatsRaw) {
+            com.wildchain.enums.ConfiscatedDisposalMethod method = (com.wildchain.enums.ConfiscatedDisposalMethod) row[0];
+            Long count = (Long) row[1];
+            BigDecimal value = (BigDecimal) row[2];
+            if (value == null) value = BigDecimal.ZERO;
+
+            StatisticsDTO.ConfiscatedMethodStats ms = new StatisticsDTO.ConfiscatedMethodStats();
+            ms.setItemCount(count);
+            ms.setTotalValue(value);
+            methodStats.put(method.getDescription(), ms);
+        }
+        stats.setMethodStats(methodStats);
+
+        Map<String, Map<String, StatisticsDTO.ConfiscatedStatusStats>> categoryStatusStats = new HashMap<>();
+        List<Object[]> categoryStatusRaw = confiscatedItemRepository.countByCategoryAndStatus();
+        for (Object[] row : categoryStatusRaw) {
+            com.wildchain.enums.ConfiscatedItemCategory category = (com.wildchain.enums.ConfiscatedItemCategory) row[0];
+            com.wildchain.enums.ConfiscatedDisposalStatus status = (com.wildchain.enums.ConfiscatedDisposalStatus) row[1];
+            Long count = (Long) row[2];
+            BigDecimal value = (BigDecimal) row[3];
+            if (value == null) value = BigDecimal.ZERO;
+
+            String categoryKey = category.getDescription();
+            String statusKey = status.getDescription();
+
+            categoryStatusStats.computeIfAbsent(categoryKey, k -> new HashMap<>());
+            StatisticsDTO.ConfiscatedStatusStats ss = new StatisticsDTO.ConfiscatedStatusStats();
+            ss.setItemCount(count);
+            ss.setTotalValue(value);
+            categoryStatusStats.get(categoryKey).put(statusKey, ss);
+        }
+        stats.setCategoryStatusStats(categoryStatusStats);
+
+        Map<String, Map<String, StatisticsDTO.ConfiscatedStatusStats>> methodStatusStats = new HashMap<>();
+        List<Object[]> methodStatusRaw = confiscatedItemRepository.countByMethodAndStatus();
+        for (Object[] row : methodStatusRaw) {
+            com.wildchain.enums.ConfiscatedDisposalMethod method = (com.wildchain.enums.ConfiscatedDisposalMethod) row[0];
+            com.wildchain.enums.ConfiscatedDisposalStatus status = (com.wildchain.enums.ConfiscatedDisposalStatus) row[1];
+            Long count = (Long) row[2];
+            BigDecimal value = (BigDecimal) row[3];
+            if (value == null) value = BigDecimal.ZERO;
+
+            String methodKey = method.getDescription();
+            String statusKey = status.getDescription();
+
+            methodStatusStats.computeIfAbsent(methodKey, k -> new HashMap<>());
+            StatisticsDTO.ConfiscatedStatusStats ss = new StatisticsDTO.ConfiscatedStatusStats();
+            ss.setItemCount(count);
+            ss.setTotalValue(value);
+            methodStatusStats.get(methodKey).put(statusKey, ss);
+        }
+        stats.setMethodStatusStats(methodStatusStats);
 
         return stats;
     }

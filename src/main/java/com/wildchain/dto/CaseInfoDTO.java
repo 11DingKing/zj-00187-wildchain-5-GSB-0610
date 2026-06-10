@@ -40,6 +40,8 @@ public class CaseInfoDTO {
 
     private EcologicalCompensationDTO ecologicalCompensation;
 
+    private List<ConfiscatedItemDTO> confiscatedItems;
+
     private LocalDate createdAt;
 
     private LocalDate updatedAt;
